@@ -40,7 +40,7 @@ hashbrown = { version = "=0.17.2", default-features = false, features = [
     "equivalent",
     "inline-more",
 ] }
-http = "=1.5.0"
+http = "=1.6.0"
 humantime = "=2.4.0"
 hyper-util = { version = "=0.1.21", features = ["tracing"] }
 ipnet = "=2.12.3"
