@@ -1,4 +1,9 @@
 <!-- header goes here -->
+## [2.5.1](https://github.com/kristof-mattei/wsdd-rs/compare/v2.5.0..v2.5.1) - 2026-12-08
+
+### 🐛 Bug Fixes
+
+- *(deps)* Update rust crate jiff to v1.1.0 by [renovate\[bot\]](https://github.com/renovate[bot]) ([`ca731d5`](https://github.com/kristof-mattei/wsdd-rs/commit/ca731d50e119f28a581c6cfc6383e6554a1432cb))
 ## [2.5.0](https://github.com/kristof-mattei/wsdd-rs/compare/v2.4.0..v2.5.0) - 2026-12-02
 
 ### 🚀 Features
