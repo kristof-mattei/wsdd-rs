@@ -49,7 +49,7 @@ libc.workspace = true
 mimalloc = "=0.1.52"
 parking_lot = "=0.13.0"
 pin-project = "=1.2.0"
-rand = "=0.10.4"
+rand = "=0.10.5"
 reqwest = { version = "=0.13.5", default-features = false, features = [
     "native-tls",
 ] }
