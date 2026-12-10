@@ -229,4 +229,5 @@ xaddrs
 xmlschema
 xmlsoap
 zizmor
+zizmor's
 zmiri
