@@ -67,7 +67,7 @@ use crate::utils::task::spawn_with_name;
 
 #[cfg_attr(not(miri), global_allocator)]
 #[cfg_attr(miri, expect(unused, reason = "Not supported in Miri"))]
-static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+static GLOBAL: mimalloc3::MiMalloc = mimalloc3::MiMalloc;
 
 // under `docker stop`'s 10 second default grace period
 const DRAIN_BUDGET: Duration = Duration::from_secs(8);

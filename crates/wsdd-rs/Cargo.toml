@@ -46,7 +46,7 @@ hyper-util = { version = "=0.1.22", features = ["tracing"] }
 ipnet = "=2.12.3"
 jiff = { version = "=1.1.1", default-features = false, features = ["std"] }
 libc.workspace = true
-mimalloc = "=0.1.52"
+mimalloc3 = "=0.1.62"
 parking_lot = "=0.13.0"
 pin-project = "=1.2.0"
 rand = "=0.10.5"
