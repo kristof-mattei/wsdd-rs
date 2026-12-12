@@ -53,7 +53,7 @@ rand = "=0.10.5"
 reqwest = { version = "=0.13.5", default-features = false, features = [
     "native-tls",
 ] }
-ringmap = "=0.2.8"
+ringmap = "=0.2.9"
 shared = { path = "../shared" }
 socket2 = { version = "=0.6.7", features = ["all"] }
 thiserror = "=2.0.21"
