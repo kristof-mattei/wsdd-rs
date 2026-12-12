@@ -57,7 +57,7 @@ ringmap = "=0.2.8"
 shared = { path = "../shared" }
 socket2 = { version = "=0.6.7", features = ["all"] }
 thiserror = "=2.0.21"
-tokio = { version = "=1.54.1", features = [
+tokio = { version = "=1.54.2", features = [
     "io-util",
     "macros",
     "net",
@@ -95,7 +95,7 @@ reqwest = { version = "=0.13.5", default-features = false, features = [
 mockall = "=0.15.0"
 mockito = "=1.7.2"
 pretty_assertions = { version = "=1.4.1", features = ["unstable"] }
-tokio = { version = "=1.54.1", features = ["test-util"] }
+tokio = { version = "=1.54.2", features = ["test-util"] }
 trybuild = "=1.0.127"
 
 # In case we want to check `event!` in tests
