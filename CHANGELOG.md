@@ -1,4 +1,17 @@
 <!-- header goes here -->
+## [2.5.3](https://github.com/kristof-mattei/wsdd-rs/compare/v2.5.2..v2.5.3) - 2026-12-16
+
+### 🐛 Bug Fixes
+
+- *(deps)* Update rust crate socket2 to v0.6.7 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#2944](https://github.com/kristof-mattei/wsdd-rs/pull/2944) ([`9ee7687`](https://github.com/kristof-mattei/wsdd-rs/commit/9ee7687141093702679f56a8329e9d7e18c3141f))
+- *(deps)* Update rust crate tokio to v1.54.2 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#2945](https://github.com/kristof-mattei/wsdd-rs/pull/2945) ([`2f295b1`](https://github.com/kristof-mattei/wsdd-rs/commit/2f295b1e419660565f4fdb79fbf237ad9ef2bcdd))
+- *(deps)* Update rust crate ringmap to v0.2.9 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#2947](https://github.com/kristof-mattei/wsdd-rs/pull/2947) ([`a117c98`](https://github.com/kristof-mattei/wsdd-rs/commit/a117c98d0c9ce5bdd0aa3da473e6f22a5c62d298))
+- *(deps)* Update tokio-tracing monorepo by [renovate\[bot\]](https://github.com/renovate[bot]) in [#2952](https://github.com/kristof-mattei/wsdd-rs/pull/2952) ([`81c5fdb`](https://github.com/kristof-mattei/wsdd-rs/commit/81c5fdbf955679e2944eeb676ad9bd0aee8ebfac))
+- Await holding invalid tracing types by [Kristof Mattei](https://github.com/kristof-mattei) in [#2956](https://github.com/kristof-mattei/wsdd-rs/pull/2956) ([`9117bbc`](https://github.com/kristof-mattei/wsdd-rs/commit/9117bbc5dd38f6a5fedb71d8cef033dd3aad7cc3))
+
+### ⚙️ Miscellaneous Tasks
+
+- Replace "hold" with "contain" in the workflow comments by [Kristof Mattei](https://github.com/kristof-mattei) in [#2957](https://github.com/kristof-mattei/wsdd-rs/pull/2957) ([`d255ec6`](https://github.com/kristof-mattei/wsdd-rs/commit/d255ec67af6e62c325332945f8bf755da4f6a469))
 ## [2.5.2](https://github.com/kristof-mattei/wsdd-rs/compare/v2.5.1..v2.5.2) - 2026-12-10
 
 ### 🐛 Bug Fixes
