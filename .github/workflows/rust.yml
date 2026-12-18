@@ -264,7 +264,8 @@ jobs:
       CARGO_FEATURES: ""
       # sccache is not installed in this job; cargo-miri does not support wrappers anyway
       RUSTC_WRAPPER: ""
-      TOOLCHAIN: "nightly"
+      # Renovate updates this nightly
+      TOOLCHAIN: "nightly-2026-12-17"
     steps:
       - *checkout
 
