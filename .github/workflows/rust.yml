@@ -106,7 +106,7 @@ jobs:
       fromJSON(needs.changes.outputs.rust) == true
     env:
       # must match `matchStrings` in `renovate.json`
-      TOOLCHAIN: "nightly-2026-12-17"
+      TOOLCHAIN: "nightly-2026-12-19"
     steps:
       - *checkout
 
@@ -268,7 +268,7 @@ jobs:
       # sccache is not installed in this job; cargo-miri does not support wrappers anyway
       RUSTC_WRAPPER: ""
       # Renovate updates this nightly
-      TOOLCHAIN: "nightly-2026-12-17"
+      TOOLCHAIN: "nightly-2026-12-19"
     steps:
       - *checkout
 
