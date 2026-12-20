@@ -914,7 +914,7 @@ mod tests {
         let mut resolver = MockResolveInterfaceName::new();
         resolver
             .expect_index_of()
-            .withf(|name| name == "3")
+            .with(predicate::eq("3"))
             .returning(|_| Err(std::io::Error::from_raw_os_error(libc::ENODEV)));
 
         let mut network_handler = build_network_handler_with_resolver(config, resolver);
@@ -943,7 +943,7 @@ mod tests {
         let mut resolver = MockResolveInterfaceName::new();
         resolver
             .expect_index_of()
-            .withf(|name| name == "3")
+            .with(predicate::eq("3"))
             .returning(|_| Ok(4));
 
         let mut network_handler = build_network_handler_with_resolver(config, resolver);
