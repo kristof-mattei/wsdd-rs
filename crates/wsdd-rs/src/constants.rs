@@ -84,7 +84,7 @@ pub(crate) const WSD_HTTP_PORT: NonZeroU16 = NonZeroU16::new(5357).unwrap();
     clippy::decimal_literal_representation,
     reason = "Copied from original source code"
 )]
-pub(crate) const WSD_MAX_LEN: usize = 32767;
+pub(crate) const WSD_MAX_LENGTH: usize = 32767;
 
 // documentation/devicesprofile.pdf, Appendix I, supersedes the defaults of documentation/soap-over-udp.pdf and documentation/ws-discovery.pdf
 pub(crate) const MULTICAST_UDP_REPEAT: usize = 2;

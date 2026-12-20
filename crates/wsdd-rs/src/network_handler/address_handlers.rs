@@ -10,7 +10,7 @@ pub(crate) struct AddressHandlers<H> {
 }
 
 struct Handled<H> {
-    prefix_lens: HashSet<u8>,
+    prefix_lengths: HashSet<u8>,
     handler: H,
 }
 
@@ -37,7 +37,7 @@ impl<H> AddressHandlers<H> {
         };
 
         handled
-            .prefix_lens
+            .prefix_lengths
             .insert(network_address.address.prefix_len());
 
         true
@@ -47,7 +47,7 @@ impl<H> AddressHandlers<H> {
         self.handled.insert(
             key(network_address),
             Handled {
-                prefix_lens: HashSet::from([network_address.address.prefix_len()]),
+                prefix_lengths: HashSet::from([network_address.address.prefix_len()]),
                 handler,
             },
         );
@@ -60,10 +60,10 @@ impl<H> AddressHandlers<H> {
         let handled = self.handled.get_mut(&key)?;
 
         handled
-            .prefix_lens
+            .prefix_lengths
             .remove(&network_address.address.prefix_len());
 
-        if !handled.prefix_lens.is_empty() {
+        if !handled.prefix_lengths.is_empty() {
             return None;
         }
 
@@ -105,9 +105,9 @@ mod tests {
     use crate::network_handler::address_handlers::AddressHandlers;
     use crate::network_interface::NetworkInterface;
 
-    fn network_address(interface: &str, index: u32, prefix_len: u8) -> NetworkAddress {
+    fn network_address(interface: &str, index: u32, prefix_length: u8) -> NetworkAddress {
         NetworkAddress::new(
-            Ipv4Net::new(Ipv4Addr::new(10, 9, 9, 9), prefix_len)
+            Ipv4Net::new(Ipv4Addr::new(10, 9, 9, 9), prefix_length)
                 .unwrap()
                 .into(),
             Arc::new(NetworkInterface::new_with_index(
