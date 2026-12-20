@@ -383,7 +383,7 @@ struct Received {
     dump_interrupted: bool,
 }
 
-#[instrument(level = "trace", name = "netlink", skip_all, fields(length = messages.byte_len()))]
+#[instrument(level = "trace", name = "netlink", skip_all, fields(length = messages.byte_length()))]
 async fn parse_netlink_response(
     messages: Messages<'_>,
     cancellation_token: &CancellationToken,
@@ -713,7 +713,7 @@ mod tests {
     }
 
     impl RecvBuf<&mut [MaybeUninit<u8>]> for DrainingNetlinkSocket<'_> {
-        async fn peek_len(&self) -> std::io::Result<usize> {
+        async fn peek_length(&self) -> std::io::Result<usize> {
             if self.done.load(Ordering::Relaxed) {
                 self.cancellation_token.cancel();
 
@@ -776,10 +776,10 @@ mod tests {
         bytes
     }
 
-    fn new_address_message(family: i32, prefix_len: u8, attributes: &[Vec<u8>]) -> Vec<u8> {
+    fn new_address_message(family: i32, prefix_length: u8, attributes: &[Vec<u8>]) -> Vec<u8> {
         let ifa = ifaddrmsg {
             ifa_family: u8::try_from(family).unwrap(),
-            ifa_prefixlen: prefix_len,
+            ifa_prefixlen: prefix_length,
             ifa_flags: 0,
             ifa_scope: 0,
             ifa_index: U32::new(2),
@@ -1033,7 +1033,7 @@ mod tests {
     }
 
     impl RecvBuf<&mut [MaybeUninit<u8>]> for &DatagramSocket {
-        async fn peek_len(&self) -> std::io::Result<usize> {
+        async fn peek_length(&self) -> std::io::Result<usize> {
             let next = self.datagrams.borrow_mut().pop_front();
 
             match next {

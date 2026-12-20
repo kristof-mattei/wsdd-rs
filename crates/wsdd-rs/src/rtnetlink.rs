@@ -22,7 +22,7 @@ pub(crate) const RTA_ALIGNTO: usize = 4;
 
 pub(crate) trait RecvBuf<B: BufMut> {
     /// Returns the full length of the next datagram and leaves it queued.
-    async fn peek_len(&self) -> io::Result<usize>;
+    async fn peek_length(&self) -> io::Result<usize>;
 
     async fn recv_buf(&self, buf: &mut B) -> io::Result<usize>;
 
@@ -30,7 +30,7 @@ pub(crate) trait RecvBuf<B: BufMut> {
 }
 
 impl<B: BufMut> RecvBuf<B> for &tokio::net::UdpSocket {
-    async fn peek_len(&self) -> io::Result<usize> {
+    async fn peek_length(&self) -> io::Result<usize> {
         self.async_io(Interest::READABLE, || {
             socket2::SockRef::from(*self).recv_with_flags(&mut [], MSG_PEEK | MSG_TRUNC)
         })
@@ -66,7 +66,7 @@ impl ReceiveBuffer {
     where
         R: for<'a> RecvBuf<&'a mut [MaybeUninit<u8>]>,
     {
-        let length = socket.peek_len().await?;
+        let length = socket.peek_length().await?;
 
         // a link notification is sized to its message, which can exceed `NLMSG_GOODSIZE`
         if length > self.0.len() {
@@ -110,7 +110,7 @@ pub(crate) struct Messages<'a>(&'a [u8]);
 
 impl Messages<'_> {
     /// The number of bytes received.
-    pub(crate) fn byte_len(&self) -> usize {
+    pub(crate) fn byte_length(&self) -> usize {
         self.0.len()
     }
 }
@@ -125,11 +125,11 @@ impl<'a> Iterator for Messages<'a> {
     fn next(&mut self) -> Option<Self::Item> {
         let (header, _) = nlmsghdr::ref_from_prefix(self.0).ok()?;
 
-        let message_len = u32_to_usize(header.nlmsg_len.get());
+        let message_length = u32_to_usize(header.nlmsg_len.get());
 
-        let payload = &self.0[size_of::<nlmsghdr>()..message_len];
+        let payload = &self.0[size_of::<nlmsghdr>()..message_length];
 
-        self.0 = &self.0[message_len.next_multiple_of(NLMSG_ALIGNTO)..];
+        self.0 = &self.0[message_length.next_multiple_of(NLMSG_ALIGNTO)..];
 
         let message_header = Header {
             dump_interrupted: i32::from(header.nlmsg_flags.get()) & NLM_F_DUMP_INTR != 0,
@@ -268,11 +268,11 @@ impl<'a> Iterator for Attributes<'a> {
     fn next(&mut self) -> Option<Self::Item> {
         let (rta, _) = rtattr::ref_from_prefix(self.buffer).ok()?;
 
-        let attribute_len = u16_to_usize(rta.rta_len.get());
+        let attribute_length = u16_to_usize(rta.rta_len.get());
 
-        let value = &self.buffer[size_of::<rtattr>()..attribute_len];
+        let value = &self.buffer[size_of::<rtattr>()..attribute_length];
 
-        self.buffer = &self.buffer[attribute_len.next_multiple_of(RTA_ALIGNTO)..];
+        self.buffer = &self.buffer[attribute_length.next_multiple_of(RTA_ALIGNTO)..];
 
         event!(
             Level::TRACE,

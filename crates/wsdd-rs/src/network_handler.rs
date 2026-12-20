@@ -686,6 +686,7 @@ where
 mod tests {
     use std::sync::Arc;
 
+    use mockall::predicate;
     use pretty_assertions::{assert_eq, assert_matches};
     use tokio::sync::{RwLock, mpsc, watch};
     use tokio_util::sync::CancellationToken;
@@ -738,6 +739,7 @@ mod tests {
 
         resolver
             .expect_resolve()
+            .with(predicate::eq(7))
             .times(2)
             .returning(|_| Err(std::io::Error::from_raw_os_error(libc::ENXIO)));
 
@@ -782,30 +784,22 @@ mod tests {
 
     #[test]
     fn interface_lookup_caches_the_name() {
-        let config = Arc::new(build_config(Uuid::now_v7(), 1));
-        let (_command_tx, command_rx) = mpsc::channel(1);
-        let (start_tx, _start_rx) = watch::channel(());
-
         let mut resolver = MockResolveInterfaceName::new();
 
         // the cache is insert-only, only the first lookup may resolve
         resolver
             .expect_resolve()
+            .with(predicate::eq(2))
             .times(1)
             .returning(|_| Ok(Box::from("eth0")));
 
-        let mut network_handler = NetworkHandler::with_resolver(
-            CancellationToken::new(),
-            &config,
-            command_rx,
-            start_tx,
-            Arc::new(RwLock::new(MaxSizeDeque::new(10))),
-            resolver,
-        );
+        let mut network_handler =
+            build_network_handler_with_resolver(build_config(Uuid::now_v7(), 1), resolver);
 
         let first = network_handler.add_interface(0, 2).unwrap();
 
         assert_eq!(first.name(), "eth0");
+        assert_eq!(first.index(), 2);
 
         let second = network_handler.add_interface(0, 2).unwrap();
 

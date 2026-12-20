@@ -105,7 +105,7 @@ async fn socket_rx_forever(
     socket: Arc<UdpSocketWithAddr>,
 ) {
     let message_handler = MessageHandler::new(network_address, recent_messages);
-    let mut buffer: Vec<u8> = Vec::with_capacity(constants::WSD_MAX_LEN);
+    let mut buffer: Vec<u8> = Vec::with_capacity(constants::WSD_MAX_LENGTH);
 
     loop {
         buffer.clear();
