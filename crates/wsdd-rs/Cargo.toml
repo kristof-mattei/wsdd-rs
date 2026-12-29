@@ -50,7 +50,7 @@ mimalloc3 = "=0.1.62"
 parking_lot = "=0.13.0"
 pin-project = "=1.2.0"
 rand = "=0.10.5"
-reqwest = { version = "=0.13.5", default-features = false, features = [
+reqwest = { version = "=0.13.6", default-features = false, features = [
     "native-tls",
 ] }
 ringmap = "=0.2.9"
@@ -87,7 +87,7 @@ xml = "=1.4.0"
 zerocopy.workspace = true
 
 [target.'cfg(all(any(target_arch = "x86_64", target_arch = "aarch64"), target_os="linux", target_env="musl"))'.dependencies]
-reqwest = { version = "=0.13.5", default-features = false, features = [
+reqwest = { version = "=0.13.6", default-features = false, features = [
     "native-tls-vendored",
 ] }
 
