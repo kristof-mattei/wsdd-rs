@@ -8,7 +8,6 @@ use crate::utils::u32_to_usize;
 
 macro_rules! syscall {
     ($fn: ident ( $($arg: expr),* $(,)* ) , $err: literal) => {{
-        #[expect(clippy::allow_attributes, reason = "Not all libc calls are unsafe")]
         #[allow(unused_unsafe, reason = "libc function can be unsafe")]
         // SAFETY: libc call
         let res = unsafe { libc::$fn($($arg, )*) };
