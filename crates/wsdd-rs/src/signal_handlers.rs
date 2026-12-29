@@ -99,19 +99,13 @@ impl SignalListeners {
         signal
     }
 
-    #[cfg(not(any(target_os = "windows", miri)))]
+    #[cfg(not(miri))]
     async fn receive(&mut self) -> Signal {
         tokio::select! {
+            #[cfg(not(target_os = "windows"))]
             _ = self.terminate.recv() => Signal::Terminate,
             _ = self.interrupt.recv() => Signal::Interrupt,
         }
-    }
-
-    #[cfg(all(target_os = "windows", not(miri)))]
-    async fn receive(&mut self) -> Signal {
-        self.interrupt.recv().await;
-
-        Signal::Interrupt
     }
 
     #[cfg(miri)]
