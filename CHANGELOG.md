@@ -1,4 +1,40 @@
 <!-- header goes here -->
+## [2.5.4](https://github.com/kristof-mattei/wsdd-rs/compare/v2.5.3..v2.5.4) - 2027-01-01
+
+### 🐛 Bug Fixes
+
+- *(ci)* Retry the inspection of new remote tags by [Kristof Mattei](https://github.com/kristof-mattei) in [#3030](https://github.com/kristof-mattei/wsdd-rs/pull/3030) ([`712f4d3`](https://github.com/kristof-mattei/wsdd-rs/commit/712f4d3e46698527fcced092501af640b82979a1))
+- *(deps)* Update rust crate libc to v0.2.192 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#2980](https://github.com/kristof-mattei/wsdd-rs/pull/2980) ([`54e2981`](https://github.com/kristof-mattei/wsdd-rs/commit/54e2981a9d0fc1d098ed7acbab0c9f5ff70cc0ba))
+- *(deps)* Update rust crate tokio to v1.55.1 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#3011](https://github.com/kristof-mattei/wsdd-rs/pull/3011) ([`094fa52`](https://github.com/kristof-mattei/wsdd-rs/commit/094fa5298b552b7f15ae3ccade24506da76b4354))
+- *(deps)* Update rust crate hyper-util to v0.1.23 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#3021](https://github.com/kristof-mattei/wsdd-rs/pull/3021) ([`3fd484b`](https://github.com/kristof-mattei/wsdd-rs/commit/3fd484b7bc8db812094199cdbdd3ebe0ebfd64a8))
+- *(deps)* Update rust crate reqwest to v0.13.6 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#3024](https://github.com/kristof-mattei/wsdd-rs/pull/3024) ([`63ae855`](https://github.com/kristof-mattei/wsdd-rs/commit/63ae8552a5aa0b72335918c9025823ed5f72aac0))
+- *(deps)* Update rust crate bitflags to v2.13.4 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#3027](https://github.com/kristof-mattei/wsdd-rs/pull/3027) ([`ebb4c5f`](https://github.com/kristof-mattei/wsdd-rs/commit/ebb4c5f92e7103065d82e0eeadfd3aaf01c00fa6))
+- *(deps)* Update rust crate uuid to v1.30.1 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#3032](https://github.com/kristof-mattei/wsdd-rs/pull/3032) ([`1ad9a5c`](https://github.com/kristof-mattei/wsdd-rs/commit/1ad9a5cf576394fe9457ad8a61588fa8865e9b37))
+- *(deps)* Update rust crate jiff to v1.2.0 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#3034](https://github.com/kristof-mattei/wsdd-rs/pull/3034) ([`e0c59a1`](https://github.com/kristof-mattei/wsdd-rs/commit/e0c59a180be9b5d4a22d301fa578c23d427b3657))
+- *(deps)* Update rust crate thiserror to v2.0.31 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#3036](https://github.com/kristof-mattei/wsdd-rs/pull/3036) ([`e6dfc54`](https://github.com/kristof-mattei/wsdd-rs/commit/e6dfc5419f07151b8cda8fb69dcff33dd81573a9))
+
+### 🚜 Refactor
+
+- *(ci)* Replace the manual retry loops with `retry` by [Kristof Mattei](https://github.com/kristof-mattei) in [#3030](https://github.com/kristof-mattei/wsdd-rs/pull/3030) ([`a6bf9db`](https://github.com/kristof-mattei/wsdd-rs/commit/a6bf9db9b647f33fcac344d8e2b3302dc91ac8ad))
+- Replace the Windows `receive` function with a `#[cfg]` branch in `select!` by [Kristof Mattei](https://github.com/kristof-mattei) in [#3023](https://github.com/kristof-mattei/wsdd-rs/pull/3023) ([`297e8ab`](https://github.com/kristof-mattei/wsdd-rs/commit/297e8ab28c4c9fa28a4867c6b0793395fe0d27cc))
+
+### 🧪 Testing
+
+- Use `predicate::eq` for the `index_of` arguments by [Kristof Mattei](https://github.com/kristof-mattei) in [#2982](https://github.com/kristof-mattei/wsdd-rs/pull/2982) ([`8e28f51`](https://github.com/kristof-mattei/wsdd-rs/commit/8e28f51c90d2e18430daa207c8b9caa31129b7a4))
+
+### ⚙️ Miscellaneous Tasks
+
+- Let Renovate update the Miri nightly by [Kristof Mattei](https://github.com/kristof-mattei) in [#2966](https://github.com/kristof-mattei/wsdd-rs/pull/2966) ([`5e71980`](https://github.com/kristof-mattei/wsdd-rs/commit/5e719809e0871b10c82d380a87d74d92ba2f87c0))
+- Let Renovate update the rustfmt nightly by [Kristof Mattei](https://github.com/kristof-mattei) in [#2972](https://github.com/kristof-mattei/wsdd-rs/pull/2972) ([`e9ec860`](https://github.com/kristof-mattei/wsdd-rs/commit/e9ec860c9b94accafd7f38da33dc0eda74d5eaf0))
+- Document the `matchStrings` constraint on `TOOLCHAIN` by [Kristof Mattei](https://github.com/kristof-mattei) in [#2972](https://github.com/kristof-mattei/wsdd-rs/pull/2972) ([`48a6a65`](https://github.com/kristof-mattei/wsdd-rs/commit/48a6a655a936173069595cde54723c3d2538cbbf))
+- Check the dependency licenses with `cargo-deny` by [Kristof Mattei](https://github.com/kristof-mattei) in [#2973](https://github.com/kristof-mattei/wsdd-rs/pull/2973) ([`c64e821`](https://github.com/kristof-mattei/wsdd-rs/commit/c64e821ebfb2c4df617a67070bb6ac6ba0425179))
+- Remove the `cargo-deny` license check by [Kristof Mattei](https://github.com/kristof-mattei) in [#2975](https://github.com/kristof-mattei/wsdd-rs/pull/2975) ([`1d1c4b7`](https://github.com/kristof-mattei/wsdd-rs/commit/1d1c4b74756612ed2ec4499837839cecc86d9306))
+- Len -> length by [Kristof Mattei](https://github.com/kristof-mattei) in [#2981](https://github.com/kristof-mattei/wsdd-rs/pull/2981) ([`649a7e7`](https://github.com/kristof-mattei/wsdd-rs/commit/649a7e726b32dab253d6e60a2cefbac2d07e238d))
+- Update attribute, inside macro `allow` is now always allowed by [Kristof Mattei](https://github.com/kristof-mattei) in [#3013](https://github.com/kristof-mattei/wsdd-rs/pull/3013) ([`f4a01d4`](https://github.com/kristof-mattei/wsdd-rs/commit/f4a01d445e61c1a8dba6b0f317feb79bf91c66b2))
+- Format double quotes in toml by [Kristof Mattei](https://github.com/kristof-mattei) in [#3018](https://github.com/kristof-mattei/wsdd-rs/pull/3018) ([`9185ebe`](https://github.com/kristof-mattei/wsdd-rs/commit/9185ebe6a0bf25b939039e24e187cb1a1d1dbba0))
+- Set `trim-paths` for release builds by [Kristof Mattei](https://github.com/kristof-mattei) in [#3020](https://github.com/kristof-mattei/wsdd-rs/pull/3020) ([`54c623d`](https://github.com/kristof-mattei/wsdd-rs/commit/54c623d0c67d2e84c419c8bf35ca89985b93e640))
+- Move `trim-paths` to `.cargo/config.toml` by [Kristof Mattei](https://github.com/kristof-mattei) in [#3020](https://github.com/kristof-mattei/wsdd-rs/pull/3020) ([`1a5c28d`](https://github.com/kristof-mattei/wsdd-rs/commit/1a5c28d01b7fec2ab12ba3b8a9ceb85e53be3a9a))
+- Format double quotes in toml by [Kristof Mattei](https://github.com/kristof-mattei) in [#3020](https://github.com/kristof-mattei/wsdd-rs/pull/3020) ([`355af0f`](https://github.com/kristof-mattei/wsdd-rs/commit/355af0f7e095a8c668d1038f5174fa0a2228896f))
 ## [2.5.3](https://github.com/kristof-mattei/wsdd-rs/compare/v2.5.2..v2.5.3) - 2026-12-16
 
 ### 🐛 Bug Fixes
