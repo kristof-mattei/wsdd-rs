@@ -93,7 +93,7 @@ reqwest = { version = "=0.13.6", default-features = false, features = [
 
 [dev-dependencies]
 mockall = "=0.15.0"
-mockito = "=1.7.2"
+mockito = "=1.8.0"
 pretty_assertions = { version = "=1.4.1", features = ["unstable"] }
 tokio = { version = "=1.55.1", features = ["test-util"] }
 trybuild = "=1.0.128"
